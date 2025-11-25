@@ -1,0 +1,59 @@
+ package day27;
+
+import java.io.FileInputStream;
+import java.io.IOException; 
+
+import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+
+
+
+public class DataDrivenXLSheet {
+
+	public static void main(String[] args) throws IOException {
+	
+		FileInputStream file = new FileInputStream("C:\\Users\\kittu\\OneDrive\\Desktop\\TestBook1.xlsx");     //system.getProperty("user.dir")
+		
+		XSSFWorkbook workbook = new XSSFWorkbook(file);  
+		
+		  
+		XSSFSheet sheet = workbook.getSheet("sheet1");
+		
+		int totalRows = sheet.getLastRowNum();
+		
+		int totalCells = sheet.getRow(1).getLastCellNum();
+		
+		System.out.println("no of rows : "+totalRows);
+		
+		System.out.println("no of  cells : "+totalCells);
+		
+		for(int r = 0;r<=totalRows;r++) 
+		{
+			
+			XSSFRow currentRow = sheet.getRow(r);
+			
+			for(int c=0;c<totalCells;c++)
+			{
+		
+			XSSFCell currentCell = currentRow.getCell(c);
+			
+			System.out.print(currentCell.toString()+ " \t");
+ 
+			
+			}
+			
+			System.out.println();
+			
+		}
+		
+		workbook.close();
+		
+		file.close();
+		
+		
+	}
+
+}
